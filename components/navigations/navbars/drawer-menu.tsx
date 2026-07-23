@@ -28,7 +28,7 @@ export function DrawerMenu() {
         <div className="px-3 flex flex-col space-y-6">
           <Link onClick={onOpenChange} className='text-sm' href={'/candidate'}>Find Candidate</Link>
           <Link onClick={onOpenChange} className='text-sm' href={'/recomendation'}>Recomendation</Link>
-          <Link onClick={onOpenChange} className='text-sm' href={'/scoring'}>Inspect Account</Link>
+          <Link onClick={onOpenChange} className='text-sm' href={'/inspect-account'}>Inspect Account</Link>
         </div>
       </SheetContent>
     </Sheet>

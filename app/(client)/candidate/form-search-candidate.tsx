@@ -1,5 +1,5 @@
 'use client'
-import { FormSelect } from "@/components/forms/form-select"
+import { FormReactSelect } from '@/components/forms/form-react-select'
 import { Button } from "@/components/ui/button"
 import { categories, Category } from "@/data/category"
 import { sources } from "@/data/source"
@@ -13,7 +13,7 @@ import ResultSearchCandidate from "./result-search-candidate"
 const formSearcSchema = z.object({
   source: z.string().min(1, { message: 'Please select source' }),
   category: z.string().min(1, { message: 'Please select category' }),
-  subcategory: z.string().min(1, { message: 'Please select focus to optimaze result' }),
+  subcategory: z.string().optional().nullable(),
 })
 
 export default function FormSearchCandidate() {
@@ -34,6 +34,7 @@ export default function FormSearchCandidate() {
   }
 
   async function onSubmit(values: z.infer<typeof formSearcSchema>) {
+    console.log({ values })
     setHaveResult(false)
     toast.promise(() =>
       new Promise((resolve) =>
@@ -55,9 +56,11 @@ export default function FormSearchCandidate() {
 
   return (
     <div className="space-y-4">
-      <form onSubmit={form.handleSubmit(onSubmit)}>
-        <div className="grid md:grid-cols-3 gap-4">
-          <FormSelect
+      <form
+        className='flex flex-col md:flex-row md:items-end gap-3'
+        onSubmit={form.handleSubmit(onSubmit)}>
+        <div className="grid md:grid-cols-3 gap-4 flex-1">
+          <FormReactSelect
             label="Source"
             control={form.control}
             name="source"
@@ -69,24 +72,27 @@ export default function FormSearchCandidate() {
                 icon: item.icon
               }
             })}
+            isCreatable={false}
           />
-          <FormSelect
-            label="Category"
+          <FormReactSelect
             control={form.control}
             name="category"
-            placeholder="select category"
+            label="Kategori"
+            placeholder="category..."
             options={categories.map(item => {
               return {
-                value: item.id,
                 label: item.label,
-                icon: item.icon
+                value: item.id,
+                icon: item.icon,
               }
             })}
-            onChangeValue={(val) => {
-              handleChangeCategory(val)
+            onChangeValue={(newVal) => {
+              handleChangeCategory(newVal)
             }}
+            isCreatable={true}
           />
-          <FormSelect
+          <FormReactSelect
+            isCreatable={true}
             label="Focus"
             control={form.control}
             name="subcategory"
@@ -99,16 +105,12 @@ export default function FormSearchCandidate() {
             }) || []}
           />
         </div>
-        <div className="flex justify-end mt-4">
-          <Button type="submit">Find Result</Button>
+        <div className="flex justify-end mt-4 md:w-32 shrink-0">
+          <Button className={'w-full'} variant={'primary'} type="submit">Find Result</Button>
         </div>
       </form>
-      {haveResult && categorySelected && (
-        <ResultSearchCandidate
-          platform={form.getValues('source')}
-          category={form.getValues('category')}
-          focus={form.getValues('subcategory')}
-        />
+      {haveResult && (
+        <ResultSearchCandidate />
       )}
     </div>
   )
