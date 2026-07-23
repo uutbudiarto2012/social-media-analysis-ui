@@ -1,8 +1,7 @@
 import PageWrapper from "@/components/containers/page-wrapper";
 import PageHeader from "../components/page-header";
 import FormSearchCandidate from "./form-search-candidate";
-
-export default function CandidatePage() {
+export default async function CandidatePage() {
   return (
     <>
       <PageHeader

@@ -12,47 +12,47 @@ export default function RecommendationContent() {
       <div>
         <div className="mb-3">
           <div className="flex gap-2 items-center">
-            <Icon className="text-xl" icon="ic:baseline-tiktok" />
-            <div className="font-semibold">Tiktok</div>
-          </div>
-          <h3 className="text-sm">Fashion Influencer Candidate</h3>
-        </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
-          <ResultItem
-            accountUrl="https://x.com/blknoiz06"
-            image="/images/result/1.png"
-            name="Ansem"
-            username="blknoiz06"
-            score={90}
-          />
-          <ResultItem
-            accountUrl="https://x.com/blknoiz06"
-            image="/images/result/2.png"
-            name="Jhon Doe"
-            username="jhondoe"
-            score={83}
-          />
-          <ResultItem
-            accountUrl="https://x.com/blknoiz06"
-            image="/images/result/3.png"
-            name="Sujiwo"
-            username="sujiwo"
-            score={78}
-          />
-        </div>
-      </div>
-      <div>
-        <div className="mb-3">
-          <div className="flex gap-2 items-center">
-            <Icon className="text-xl" icon="ri:twitter-x-line" />
-            <div className="font-semibold">X</div>
+            <Icon className="text-xl" icon="mdi:ethereum" />
+            <div className="font-semibold">Crypto & Web3</div>
           </div>
           <h3 className="text-sm">Crypto & Web3 Influencer Candidate</h3>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
           <ResultItem
             accountUrl="https://x.com/blknoiz06"
-            image="/images/result/1.png"
+            image="/images/result/1.jpg"
+            name="Ansem"
+            username="blknoiz06"
+            score={90}
+          />
+          <ResultItem
+            accountUrl="https://x.com/blknoiz06"
+            image="/images/result/2.png"
+            name="Jhon Doe"
+            username="jhondoe"
+            score={83}
+          />
+          <ResultItem
+            accountUrl="https://x.com/blknoiz06"
+            image="/images/result/3.png"
+            name="Sujiwo"
+            username="sujiwo"
+            score={78}
+          />
+        </div>
+      </div>
+      <div>
+        <div className="mb-3">
+          <div className="flex gap-2 items-center">
+            <Icon className="text-xl" icon="material-symbols:fitness-center-rounded" />
+            <div className="font-semibold">Healty & Fitness</div>
+          </div>
+          <h3 className="text-sm">Healty & Fitness Influencer Candidate</h3>
+        </div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
+          <ResultItem
+            accountUrl="https://x.com/blknoiz06"
+            image="/images/result/1.jpg"
             name="Ansem"
             username="blknoiz06"
             score={90}
@@ -95,40 +95,6 @@ export default function RecommendationContent() {
           />
         </div>
       </div>
-
-      <div>
-        <div className="mb-3">
-          <div className="flex gap-2 items-center">
-            <Icon className="text-xl" icon="mdi:instagram" />
-            <div className="font-semibold">Instagram</div>
-          </div>
-          <h3 className="text-sm">Food & Beverage Influencer Candidate</h3>
-        </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
-          <ResultItem
-            accountUrl="https://x.com/blknoiz06"
-            image="/images/result/4.png"
-            name="Jhon Doe"
-            username="jhondoe"
-            score={83}
-          />
-          <ResultItem
-            accountUrl="https://x.com/blknoiz06"
-            image="/images/result/5.png"
-            name="Sujiwo"
-            username="sujiwo"
-            score={78}
-          />
-          <ResultItem
-            accountUrl="https://x.com/blknoiz06"
-            image="/images/result/6.png"
-            name="Ansem"
-            username="blknoiz06"
-            score={90}
-          />
-        </div>
-      </div>
-
       <div className="flex justify-center mt-3">
         <DialogSubscribe />
       </div>

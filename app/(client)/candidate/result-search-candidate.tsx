@@ -4,22 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { DialogSubscribe } from "./dialog-subscibe";
 
-export default function ResultSearchCandidate(props: {
-  category: string;
-  platform: string;
-  focus: string;
-}) {
+export default function ResultSearchCandidate() {
   return (
-    <div>
-      <div className="mb-3">
-        <div>
-          The following <span className="uppercase font-semibold">{props.platform}</span> accounts have been identified as highly relevant voices in <span className="uppercase font-semibold">{props.category}</span>, with most of their discussions centered on <span className="uppercase font-semibold">{props.focus}</span>.
-        </div>
-      </div>
+    <div className="mt-6">
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
         <ResultItem
           accountUrl="https://x.com/blknoiz06"
-          image="/images/result/1.png"
+          image="/images/result/1.jpg"
           name="Ansem"
           username="blknoiz06"
           score={90}
@@ -61,7 +52,7 @@ export default function ResultSearchCandidate(props: {
           score={90}
         />
       </div>
-      <div className="flex justify-center mt-3">
+      <div className="flex justify-center mt-6">
         <DialogSubscribe />
       </div>
     </div>
