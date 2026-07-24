@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+  xore:
+    container_name: xore
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    networks:
+      - production
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.xore.rule=Host(`xore.terravest.capital`)"
+      - "traefik.http.routers.xore.entrypoints=websecure"
+      - "traefik.http.routers.xore.tls.certresolver=letsencrypt"
+      - "traefik.http.services.xore.loadbalancer.server.port=3001"
+
+networks:
+  production:
+    external: true
