@@ -4,6 +4,7 @@ FROM node:24-alpine AS deps
 WORKDIR /app
 
 RUN corepack enable
+RUN pnpm config set only-built-dependencies "sharp keccak bufferutil utf-8-validate @reown/appkit unrs-resolver"
 
 COPY package.json pnpm-lock.yaml ./
 
