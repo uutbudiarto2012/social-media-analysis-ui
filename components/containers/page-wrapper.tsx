@@ -10,7 +10,7 @@ export default function PageWrapper({
 }>) {
   return (
     <div className={cn(
-      'container mx-auto py-3 md:py-12 px-2', classWrapper
+      'container mx-auto py-3 md:py-12 px-2 min-h-[60vh]', classWrapper
     )}>
       {children}
     </div>

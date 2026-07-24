@@ -112,7 +112,7 @@ const ResultItem = (props: {
   score: number;
 }) => {
   return (
-    <div className="flex items-center p-2 border border-sky-200 bg-sky-200/10 gap-2 rounded-xl relative overflow-hidden hover:border-sky-300">
+    <div className="flex items-center p-2 border border-sky-200 dark:border-sky-500/10 bg-sky-200/10 dark:bg-sky-900/10 gap-2 rounded-xl relative overflow-hidden hover:border-sky-300">
       <div className="w-20 h-20 bg-slate-100 rounded-lg overflow-hidden shrink-0">
         <Image
           alt="name"
