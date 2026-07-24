@@ -1,4 +1,5 @@
 import MainNavbar from "@/components/navigations/navbars";
+import FooterSection from "./components/footer-section";
 
 export default function ClientLayout({
   children,
@@ -11,6 +12,7 @@ export default function ClientLayout({
       <main>
         {children}
       </main>
+      <FooterSection />
     </>
   );
 }
