@@ -3,25 +3,23 @@ FROM node:24-alpine AS deps
 
 WORKDIR /app
 
-# Enable pnpm bawaan Node.js
 RUN corepack enable
 
 COPY package.json pnpm-lock.yaml ./
 
-RUN pnpm install --frozen-lockfile --only-built-dependencies
+RUN pnpm install --frozen-lockfile
 
 # Build
 FROM node:24-alpine AS builder
 
 WORKDIR /app
 
+RUN corepack enable
+
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 ENV NODE_ENV=production
-
-# Enable pnpm untuk stage ini
-RUN corepack enable
 
 RUN pnpm build
 
@@ -30,11 +28,10 @@ FROM node:24-alpine
 
 WORKDIR /app
 
-ENV NODE_ENV=production
-ENV PORT=3000
-
-# Enable pnpm untuk stage ini agar perintah CMD pnpm bisa jalan
 RUN corepack enable
+
+ENV NODE_ENV=production
+ENV PORT=3001
 
 COPY --from=builder /app ./
 
